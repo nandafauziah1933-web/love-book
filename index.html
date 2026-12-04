@@ -372,40 +372,54 @@
     <p>© <span id="year"></span> Love Book. Made with love ✧</p>
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const toggle = document.getElementById("menuToggle");
-    const links = document.getElementById("navLinks");
-    toggle.addEventListener("click", () => links.classList.toggle("open"));
-    links.querySelectorAll("a").forEach(link => link.addEventListener("click", () => links.classList.remove("open")));\n
-    // Ganti angka berikut dengan nomor WhatsApp admin Love Book (format 62, tanpa +).
-    const 6285659515427 = "6285659515427";
-    document.getElementById("orderForm").addEventListener("submit", function(event) {
-      event.preventDefault();
-      if (!this.reportValidity()) return;
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const address = document.getElementById("customerAddress").value.trim();
-      const book = document.getElementById("bookChoice").value;
-      const quantity = document.getElementById("bookQuantity").value;
-      const note = document.getElementById("orderNote").value.trim();
+  const toggle = document.getElementById("menuToggle");
+  const links = document.getElementById("navLinks");
 
-      const message = 
-        "Halo Love Book! Saya ingin memesan buku.",
-        "",
-        "Nama: " + name,
-        "Nomor WhatsApp: " + phone,
-        "Alamat pengiriman: " + address,
-        "Buku: " + book,
-        "Jumlah: " + quantity,
-        note ? "Catatan: " + note : ""
-      ].filter(Boolean).join("\n");
+  toggle.addEventListener("click", () => {
+    links.classList.toggle("open");
+  });
 
-      const whatsappUrl = "https://wa.me/6285659515427 + "?text=" + encodeURIComponent(message);
-      window.location.href = whatsappUrl;
+  links.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      links.classList.remove("open");
     });
+  });
 
-  </script>
+  // Nomor WhatsApp admin Love Book
+  const LOVE_BOOK_WHATSAPP = "6285659515427";
+
+  document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!this.reportValidity()) return;
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+    const book = document.getElementById("bookChoice").value;
+    const quantity = document.getElementById("bookQuantity").value;
+    const note = document.getElementById("orderNote").value.trim();
+
+    const message = [
+      "Halo Love Book! Saya ingin memesan buku.",
+      "",
+      "Nama: " + name,
+      "Nomor WhatsApp: " + phone,
+      "Alamat pengiriman: " + address,
+      "Buku: " + book,
+      "Jumlah: " + quantity,
+      note ? "Catatan: " + note : ""
+    ].filter(Boolean).join("\n");
+
+    const whatsappUrl =
+      "https://wa.me/" + LOVE_BOOK_WHATSAPP +
+      "?text=" + encodeURIComponent(message);
+
+    window.location.href = whatsappUrl;
+  });
+</script>
 </body>
 </html>
