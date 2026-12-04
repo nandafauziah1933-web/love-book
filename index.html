@@ -379,7 +379,7 @@
     toggle.addEventListener("click", () => links.classList.toggle("open"));
     links.querySelectorAll("a").forEach(link => link.addEventListener("click", () => links.classList.remove("open")));\n
     // Ganti angka berikut dengan nomor WhatsApp admin Love Book (format 62, tanpa +).
-    const LOVE_BOOK_WHATSAPP = "6285659515427";
+    const 6285659515427 = "6285659515427";
     document.getElementById("orderForm").addEventListener("submit", function(event) {
       event.preventDefault();
       if (!this.reportValidity()) return;
@@ -400,10 +400,10 @@
         "Buku: " + book,
         "Jumlah: " + quantity,
         note ? "Catatan: " + note : ""
-      ].filter(Boolean).join("\\n");
+      ].filter(Boolean).join("\n");
 
-      const whatsappUrl = "https://wa.me/" + LOVE_BOOK_WHATSAPP + "?text=" + encodeURIComponent(message);
-      window.open(whatsappUrl, "_blank", "noopener");
+      const whatsappUrl = "https://wa.me/" + 6285659515427 + "?text=" + encodeURIComponent(message);
+      window.location.href = whatsappUrl;
     });
 
   </script>
