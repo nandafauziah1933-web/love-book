@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Love Book — a little magic in every story.">
+  <title>Love Book — Magical Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night:#17142f; --night2:#242044; --lavender:#c9b6df;
+      --pink:#f1dce8; --cream:#fff7f0; --gold:#e6c98d;
+      --ink:#342746; --muted:#bcaec5;
+      --serif:"Cormorant Garamond",Georgia,serif;
+      --sans:"DM Sans",Arial,sans-serif;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:80px; }
+    body { margin:0; background:var(--night); color:var(--cream); font-family:var(--sans); }
+    a { color:inherit; text-decoration:none; }
+    .topbar { position:sticky; top:0; z-index:10; background:rgba(23,20,47,.94); backdrop-filter:blur(12px); border-bottom:1px solid #e6c98d55; }
+    .nav { max-width:1160px; margin:auto; padding:14px 22px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font:600 28px var(--serif); letter-spacing:2px; white-space:nowrap; }
+    .brand span { color:var(--gold); }
+    .nav-links { display:flex; gap:23px; align-items:center; font-size:13px; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-cta,.button { border:1px solid var(--gold); border-radius:30px; padding:10px 18px; color:#281f3a; background:linear-gradient(135deg,#c9b6df,#f1dce8); font-weight:700; font-size:13px; }
+    .menu-toggle { display:none; background:none; border:1px solid #e6c98d66; color:white; padding:7px 11px; border-radius:8px; }
+    .hero { min-height:510px; display:flex; align-items:center; position:relative; overflow:hidden; background:linear-gradient(90deg,rgba(19,16,39,.94),rgba(19,16,39,.60)),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1900&q=85') center/cover; }
+    .hero:after { content:""; position:absolute; inset:14px; border:1px solid #e6c98d66; pointer-events:none; }
+    .hero-content { width:min(1100px,100%); margin:auto; padding:85px 8%; position:relative; z-index:1; }
+    .eyebrow { color:var(--gold); font-size:11px; letter-spacing:3px; text-transform:uppercase; font-weight:700; }
+    h1,h2,h3 { font-family:var(--serif); font-weight:500; }
+    h1 { font-size:clamp(52px,8vw,88px); line-height:.92; margin:18px 0; max-width:650px; }
+    .hero p { color:#f1e5f0; font:italic 21px var(--serif); max-width:420px; }
+    .button { display:inline-block; margin-top:18px; transition:.25s; }
+    .button:hover { transform:translateY(-3px); box-shadow:0 8px 22px #c9b6df55; }
+    .hero-star { position:absolute; color:var(--gold); animation:float 4s ease-in-out infinite; }
+    .star-one { top:22%; right:18%; font-size:32px; }
+    .star-two { bottom:18%; right:35%; animation-delay:1s; }
+    @keyframes float { 50% { transform:translateY(-13px) rotate(15deg); } }
+    .intro { background:var(--cream); color:var(--ink); padding:48px 20px; text-align:center; }
+    .intro h2 { font-size:clamp(34px,5vw,48px); margin:5px 0; }
+    .intro p { color:#76687d; margin:5px auto 0; max-width:580px; }
+    .ornament { display:block; color:#b99c72; margin:10px 0; letter-spacing:5px; }
+    .genre-section { padding:65px 22px 75px; max-width:1160px; margin:auto; }
+    .section-heading { text-align:center; margin-bottom:30px; }
+    .section-heading h2 { font-size:clamp(39px,5vw,52px); margin:5px 0 0; }
+    .book-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+    .book-card { padding:13px 13px 18px; border:1px solid #e6c98d55; border-radius:14px; background:linear-gradient(145deg,#292448,#1e1a38); text-align:center; transition:.25s; }
+    .book-card:hover { transform:translateY(-7px); border-color:var(--gold); box-shadow:0 14px 30px #08061566; }
+    .cover-wrap { width:100%; aspect-ratio: .70; overflow:hidden; border-radius:8px; background:linear-gradient(145deg,#77618d,#282144); }
+    .cover-wrap img { display:block; width:100%; height:100%; object-fit:cover; }
+    .book-card h3 { font-size:23px; line-height:1.05; margin:14px 3px 7px; min-height:48px; }
+    .price { margin:0; color:var(--gold); font-weight:700; font-size:14px; }
+    .about { background:var(--cream); color:var(--ink); padding:68px 22px; text-align:center; }
+    .about-inner { max-width:720px; margin:auto; }
+    .about h2 { font-size:45px; margin:7px 0; }
+    .about p { color:#75677d; line-height:1.8; }
+    .reviews { padding:65px 22px; text-align:center; }
+    .reviews h2 { font-size:44px; margin:8px 0 25px; }
+    .review-grid { max-width:1000px; margin:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .review-card { border:1px solid #e6c98d55; background:#211d3d; border-radius:13px; padding:22px; }
+    .stars { color:var(--gold); letter-spacing:3px; }
+    .review-card p { font:italic 21px var(--serif); }
+    .review-card small { color:var(--muted); }
+    .order { background:var(--cream); color:var(--ink); padding:65px 22px; text-align:center; }
+    .order h2 { font-size:45px; margin:8px 0; }
+    .order p { color:#75677d; }
+    .order .button { margin-top:10px; }
+    footer { background:#100e25; border-top:1px solid #e6c98d55; padding:28px 20px; text-align:center; color:#c8b9cf; font-size:12px; }
+
+    .order-inner{max-width:720px;margin:auto}
+    .order-form{margin:30px auto 0;max-width:620px;text-align:left;display:grid;gap:9px}
+    .order-form label{font-size:13px;font-weight:700;color:#4a3a54;margin-top:7px}
+    .order-form label span{font-weight:400;color:#887b8e}
+    .order-form input,.order-form select,.order-form textarea{width:100%;border:1px solid #d8c8d9;border-radius:10px;padding:13px 14px;background:#fffdfb;color:#342746;font:14px var(--sans);outline:none}
+    .order-form input:focus,.order-form select:focus,.order-form textarea:focus{border-color:#9b83b1;box-shadow:0 0 0 3px #c9b6df55}
+    .order-form textarea{resize:vertical}
+    .order-submit{font-family:var(--sans);cursor:pointer;margin:18px 0 0;justify-self:center;border:1px solid var(--gold)}
+    @media(max-width:850px) {
+      .book-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .review-grid { grid-template-columns:1fr; }
+      .nav-links { display:none; position:absolute; top:62px; left:0; right:0; background:#1b1835; padding:20px 25px; flex-direction:column; align-items:flex-start; border-bottom:1px solid #e6c98d55; }
+      .nav-links.open { display:flex; }
+      .menu-toggle { display:block; }
+      .nav-cta { display:none; }
+    }
+    @media(max-width:480px) {
+      .nav { padding:12px 16px; }
+      .brand { font-size:24px; }
+      .hero { min-height:470px; }
+      .hero-content { padding:70px 9%; }
+      .genre-section { padding:52px 15px; }
+      .book-grid { gap:11px; }
+      .book-card { padding:9px 9px 14px; }
+      .book-card h3 { font-size:20px; min-height:45px; }
+      .price { font-size:12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#home"><span>☾</span> LOVE BOOK</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About Us</a><a href="#reviews">Reviews</a><a href="#order">Order</a>
+      </div>
+      <a class="nav-cta" href="#order">Order a Story ✦</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <span class="hero-star star-one">✧</span><span class="hero-star star-two">✦</span>
+      <div class="hero-content">
+        <div class="eyebrow">A little magic in every story</div>
+        <h1>Enter a World<br>Between the Pages.</h1>
+        <p>Find the story your heart has been searching for.</p>
+        <a class="button" href="#menu">Explore Our Books ✦</a>
+      </div>
+    </section>
+
+    <section class="intro" id="menu">
+      <div class="eyebrow">Find your next chapter</div>
+      <h2>Choose Your Story</h2>
+      <span class="ornament">— ✦ ☾ ✦ —</span>
+      <p>Temukan buku favoritmu dan pilih cerita yang ingin kamu bawa pulang.</p>
+    </section>
+
+    
+      <section class="genre-section" id="action">
+        <div class="section-heading">
+          <span class="eyebrow">LOVE BOOK COLLECTION</span>
+          <h2>Action</h2>
+          <span class="ornament">✦ &nbsp; ☾ &nbsp; ✦</span>
+        </div>
+        <div class="book-grid">
+          
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/action-1.jpg" alt="Sampul The Sailent Witness"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>The Sailent Witness</h3>
+            <p class="price">Rp175.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/action-2.jpg" alt="Sampul Scala"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>Scala</h3>
+            <p class="price">Rp130.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/action-3.jpg" alt="Sampul Throw Away the Key"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>Throw Away the Key</h3>
+            <p class="price">Rp210.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/action-4.jpg" alt="Sampul The End"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>The End</h3>
+            <p class="price">Rp115.000</p>
+          </article>
+        </div>
+      </section>
+      <section class="genre-section" id="mystery">
+        <div class="section-heading">
+          <span class="eyebrow">LOVE BOOK COLLECTION</span>
+          <h2>Mystery</h2>
+          <span class="ornament">✦ &nbsp; ☾ &nbsp; ✦</span>
+        </div>
+        <div class="book-grid">
+          
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/mystery-1.jpg" alt="Sampul A Mansao na Colina"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>A Mansao na Colina</h3>
+            <p class="price">Rp217.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/mystery-2.jpg" alt="Sampul And Then There Were None"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>And Then There Were None</h3>
+            <p class="price">Rp118.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/mystery-3.jpg" alt="Sampul Pasien"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>Pasien</h3>
+            <p class="price">Rp73.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/mystery-4.jpg" alt="Sampul The Devotion of Suspect"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>The Devotion of Suspect</h3>
+            <p class="price">Rp79.000</p>
+          </article>
+        </div>
+      </section>
+      <section class="genre-section" id="fantasy">
+        <div class="section-heading">
+          <span class="eyebrow">LOVE BOOK COLLECTION</span>
+          <h2>Fantasy</h2>
+          <span class="ornament">✦ &nbsp; ☾ &nbsp; ✦</span>
+        </div>
+        <div class="book-grid">
+          
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/fantasy-1.jpg" alt="Sampul Bumi"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>Bumi</h3>
+            <p class="price">Rp150.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/fantasy-2.jpg" alt="Sampul Dream Notes: Kilau &amp; Gadang di Dunia Imaji"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>Dream Notes: Kilau &amp; Gadang di Dunia Imaji</h3>
+            <p class="price">Rp110.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/fantasy-3.jpg" alt="Sampul The Arcanom of Aalisha Aidden Legacy"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>The Arcanom of Aalisha Aidden Legacy</h3>
+            <p class="price">Rp129.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/fantasy-4.jpg" alt="Sampul Dorm Du"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>Dorm Du</h3>
+            <p class="price">Rp100.000</p>
+          </article>
+        </div>
+      </section>
+      <section class="genre-section" id="romance">
+        <div class="section-heading">
+          <span class="eyebrow">LOVE BOOK COLLECTION</span>
+          <h2>Romance</h2>
+          <span class="ornament">✦ &nbsp; ☾ &nbsp; ✦</span>
+        </div>
+        <div class="book-grid">
+          
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/romance-1.jpg" alt="Sampul Sweet Like Acai Bowl"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>Sweet Like Acai Bowl</h3>
+            <p class="price">Rp94.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/romance-2.jpg" alt="Sampul What Comes After Heartbreak"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>What Comes After Heartbreak</h3>
+            <p class="price">Rp99.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/romance-3.jpg" alt="Sampul When Life Gives You Aurora"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>When Life Gives You Aurora</h3>
+            <p class="price">Rp97.000</p>
+          </article>
+          <article class="book-card">
+            <div class="cover-wrap">
+              <img src="images/romance-4.jpg" alt="Sampul Burning Red"
+                   onerror="this.onerror=null;this.src='images/cover-placeholder.svg';">
+            </div>
+            <h3>Burning Red</h3>
+            <p class="price">Rp98.000</p>
+          </article>
+        </div>
+      </section>
+
+    <section class="about" id="about">
+      <div class="about-inner">
+        <div class="eyebrow">Our little story</div>
+        <h2>A Library Made with Love</h2>
+        <span class="ornament">✧ · ☾ · ✧</span>
+        <p>Di Love Book, kami percaya setiap buku menyimpan dunia kecil yang menunggu untuk dijelajahi. Dari kisah penuh aksi hingga cerita romantis, selalu ada halaman baru untuk setiap perasaan dan imajinasi.</p>
+        <p><em>Let's turn the page together ♡</em></p>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="eyebrow">Words from our readers</div>
+      <h2>Little Notes of Love</h2>
+      <div class="review-grid">
+        <article class="review-card"><div class="stars">★★★★★</div><p>“Pilihan bukunya menarik dan proses pemesanannya mudah!”</p><small>— Happy Reader</small></article>
+        <article class="review-card"><div class="stars">★★★★★</div><p>“Suka banget sama koleksi dan suasana magical Love Book.”</p><small>— Book Lover</small></article>
+        <article class="review-card"><div class="stars">★★★★★</div><p>“Buku sampai dengan baik. Pasti mau pesan lagi.”</p><small>— Lovely Customer</small></article>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="order-inner">
+        <div class="eyebrow">Your next chapter awaits</div>
+        <h2>Let's Make It Yours</h2>
+        <span class="ornament">✧ ☾ ✧</span>
+        <p>Isi formulir di bawah ini untuk memesan buku favoritmu. Setelah menekan tombol, detail pesanan akan dikirim melalui WhatsApp.</p>
+        <form id="orderForm" class="order-form">
+          <label for="customerName">Nama lengkap</label>
+          <input id="customerName" name="customerName" type="text" placeholder="Masukkan nama lengkap" required>
+
+          <label for="customerPhone">Nomor WhatsApp</label>
+          <input id="customerPhone" name="customerPhone" type="tel" placeholder="Contoh: 081234567890" required>
+
+          <label for="customerAddress">Alamat pengiriman</label>
+          <textarea id="customerAddress" name="customerAddress" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos" required></textarea>
+
+          <label for="bookChoice">Pilih buku</label>
+          <select id="bookChoice" name="bookChoice" required>
+            <option value="">Pilih judul buku</option>
+            <optgroup label="Action">
+              <option>The Sailent Witness — Rp175.000</option><option>Scala — Rp130.000</option><option>Throw Away the Key — Rp210.000</option><option>The End — Rp115.000</option>
+            </optgroup>
+            <optgroup label="Mystery">
+              <option>A Mansao na Colina — Rp217.000</option><option>And Then There Were None — Rp118.000</option><option>Pasien — Rp73.000</option><option>The Devotion of Suspect — Rp79.000</option>
+            </optgroup>
+            <optgroup label="Fantasy">
+              <option>Bumi — Rp150.000</option><option>Dream Notes: Kilau &amp; Gadang di Dunia Imaji — Rp110.000</option><option>The Arcanom of Aalisha Aidden Legacy — Rp129.000</option><option>Dorm Du — Rp100.000</option>
+            </optgroup>
+            <optgroup label="Romance">
+              <option>Sweet Like Acai Bowl — Rp94.000</option><option>What Comes After Heartbreak — Rp99.000</option><option>When Life Gives You Aurora — Rp97.000</option><option>Burning Red — Rp98.000</option>
+            </optgroup>
+          </select>
+
+          <label for="bookQuantity">Jumlah buku</label>
+          <input id="bookQuantity" name="bookQuantity" type="number" min="1" value="1" required>
+
+          <label for="orderNote">Catatan tambahan <span>(opsional)</span></label>
+          <textarea id="orderNote" name="orderNote" rows="2" placeholder="Contoh: patokan alamat atau pesan tambahan"></textarea>
+
+          <button class="button order-submit" type="submit">Kirim Pesanan via WhatsApp ✦</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand"><span>☾</span> LOVE BOOK</div>
+    <p>Read · Dream · Feel</p>
+    <p>© <span id="year"></span> Love Book. Made with love ✧</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const toggle = document.getElementById("menuToggle");
+    const links = document.getElementById("navLinks");
+    toggle.addEventListener("click", () => links.classList.toggle("open"));
+    links.querySelectorAll("a").forEach(link => link.addEventListener("click", () => links.classList.remove("open")));\n
+    // Ganti angka berikut dengan nomor WhatsApp admin Love Book (format 62, tanpa +).
+    const LOVE_BOOK_WHATSAPP = "6285659515427";
+    document.getElementById("orderForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const book = document.getElementById("bookChoice").value;
+      const quantity = document.getElementById("bookQuantity").value;
+      const note = document.getElementById("orderNote").value.trim();
+
+      const message = [
+        "Halo Love Book! Saya ingin memesan buku.",
+        "",
+        "Nama: " + name,
+        "Nomor WhatsApp: " + phone,
+        "Alamat pengiriman: " + address,
+        "Buku: " + book,
+        "Jumlah: " + quantity,
+        note ? "Catatan: " + note : ""
+      ].filter(Boolean).join("\\n");
+
+      const whatsappUrl = "https://wa.me/" + LOVE_BOOK_WHATSAPP + "?text=" + encodeURIComponent(message);
+      window.open(whatsappUrl, "_blank", "noopener");
+    });
+
+  </script>
+</body>
+</html>
